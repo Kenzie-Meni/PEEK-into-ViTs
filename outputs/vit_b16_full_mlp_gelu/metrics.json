@@ -1,0 +1,19 @@
+{
+  "n_images": 3925,
+  "n_mistakes": 593,
+  "top1_accuracy": 0.8489171974522293,
+  "confidence_error_auroc": 0.8840650931536189,
+  "late_rvc_error_auroc": 0.5628131522423472,
+  "rvc_entropy_error_auroc": 0.40440847502576077,
+  "rvc_centroid_error_auroc": 0.4213227449495819,
+  "confidence_error_ap": 0.5557608505273488,
+  "cv_confidence_error_auroc": 0.8836804536317056,
+  "cv_confidence_error_ap": 0.5520144930034403,
+  "cv_confidence_rvc_error_auroc": 0.8900047371393751,
+  "cv_confidence_rvc_error_ap": 0.5654462795753186,
+  "cv_confidence_rvc_entropy_error_auroc": 0.8838191263014481,
+  "cv_confidence_rvc_entropy_error_ap": 0.550867634726124,
+  "device": "cpu",
+  "model": "torchvision ViT-B/16 (ImageNet-1k V1 weights)",
+  "representation": "mlp-gelu"
+}

@@ -1,0 +1,12 @@
+{
+  "n_images": 300,
+  "n_mistakes": 39,
+  "top1_accuracy": 0.87,
+  "confidence_error_auroc": 0.9141369486197073,
+  "late_rvc_error_auroc": 0.37076333628057767,
+  "confidence_error_ap": 0.6268053557332716,
+  "cv_confidence_rvc_error_auroc": 0.8685529030356617,
+  "cv_confidence_rvc_error_ap": 0.5034883029903185,
+  "device": "cpu",
+  "model": "torchvision ViT-B/16 (ImageNet-1k V1 weights)"
+}

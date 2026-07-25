@@ -1,0 +1,13 @@
+{
+  "n_images": 1,
+  "n_mistakes": 0,
+  "top1_accuracy": 1.0,
+  "confidence_error_auroc": null,
+  "late_rvc_error_auroc": null,
+  "cv_confidence_rvc_error_auroc": null,
+  "confidence_error_ap": null,
+  "cv_confidence_rvc_error_ap": null,
+  "device": "cpu",
+  "model": "torchvision ViT-B/16 (ImageNet-1k V1 weights)",
+  "representation": "attention"
+}

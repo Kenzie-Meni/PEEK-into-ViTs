@@ -1,0 +1,6 @@
+feature_set,cv_auroc,cv_average_precision
+confidence_only,0.883680,0.552014
+confidence_plus_equal_weight_rvc,0.890851,0.549121
+confidence_plus_joint_attention_mlp_rvc,0.894830,0.567446
+equal_weight_rvc_only,0.721880,0.259204
+joint_attention_mlp_rvc_only,0.756062,0.331221
