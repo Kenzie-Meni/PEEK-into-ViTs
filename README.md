@@ -49,14 +49,14 @@ ImageNet logit indices.
 
 Let
 
-$$
+```math
 X^{(\ell-1)}\in\mathbb{R}^{(N+1)\times D}
-$$
+```
 
 be the input to block $\ell$, including the class token. In a pre-normalized
 ViT block, the two residual updates can be written schematically as
 
-$$
+```math
 U^{(\ell)}
 =
 X^{(\ell-1)}
@@ -64,9 +64,9 @@ X^{(\ell-1)}
 \operatorname{Attn}\!\left(
   \operatorname{LN}_1(X^{(\ell-1)})
 \right),
-$$
+```
 
-$$
+```math
 X^{(\ell)}
 =
 U^{(\ell)}
@@ -74,7 +74,7 @@ U^{(\ell)}
 \operatorname{MLP}\!\left(
   \operatorname{LN}_2(U^{(\ell)})
 \right).
-$$
+```
 
 For PEEK, the class token is removed. The remaining $N=196$ patch tokens are
 ordered on their natural $H_p\times W_p=14\times14$ grid.
@@ -83,14 +83,14 @@ ordered on their natural $H_p\times W_p=14\times14$ grid.
 
 For any selected block representation
 
-$$
+```math
 A^{(\ell)}\in\mathbb{R}^{N\times D_r},
-$$
+```
 
 where $D_r$ depends on the representation, each feature dimension is shifted
 over spatial token positions:
 
-$$
+```math
 a^{+(\ell)}_{n,d}
 =
 a^{(\ell)}_{n,d}
@@ -98,7 +98,7 @@ a^{(\ell)}_{n,d}
 \min_{n'}a^{(\ell)}_{n',d}
 +
 \epsilon.
-$$
+```
 
 The implementation uses $\epsilon=10^{-6}$. This matches the CNN formulation:
 each embedding or hidden dimension is treated like one feature channel, and its
@@ -106,22 +106,22 @@ relative spatial differences are preserved.
 
 The PEEK value for patch token $n$ is
 
-$$
+```math
 p^{(\ell)}_n
 =
 \sum_{d=1}^{D_r}
 g\!\left(a^{+(\ell)}_{n,d}\right),
 \qquad
 g(x)=-x\log x.
-$$
+```
 
 Reshaping
 
-$$
+```math
 \{p^{(\ell)}_n\}_{n=1}^{196}
 \longrightarrow
 P^{(\ell)}\in\mathbb{R}^{14\times14}
-$$
+```
 
 produces the spatial PEEK map.
 
@@ -132,7 +132,7 @@ activations do not form a probability distribution.
 
 The spatial PEEK variance for block $\ell$ is
 
-$$
+```math
 \sigma_\ell^2
 =
 \frac{1}{N}
@@ -142,7 +142,7 @@ $$
 \bar p^{(\ell)}
 =
 \frac{1}{N}\sum_{n=1}^{N}p^{(\ell)}_n.
-$$
+```
 
 The implementation uses the population variance (`unbiased=False`).
 
@@ -150,18 +150,18 @@ The implementation uses the population variance (`unbiased=False`).
 
 For each image, block-wise RVC is
 
-$$
+```math
 \operatorname{RVC}_\ell
 =
 \frac{\sigma_\ell^2}
 {\sum_{k=1}^{L}\sigma_k^2}.
-$$
+```
 
 Consequently,
 
-$$
+```math
 \sum_{\ell=1}^{L}\operatorname{RVC}_\ell=1.
-$$
+```
 
 The reported mean RVC curves average these per-image normalized profiles.
 
@@ -175,12 +175,12 @@ different computations within a transformer block.
 
 Command-line name: `residual`
 
-$$
+```math
 A_{\mathrm{res}}^{(\ell)}
 =
 X^{(\ell)}_{\mathrm{patch}}
 \in\mathbb{R}^{196\times768}.
-$$
+```
 
 This is the most direct interpretation of "token representations output by a
 ViT block." It describes the complete post-block representation, but combines
@@ -191,14 +191,14 @@ spatial maps difficult to interpret.
 
 Command-line name: `attention`
 
-$$
+```math
 A_{\mathrm{attn}}^{(\ell)}
 =
 \operatorname{Attn}\!\left(
   \operatorname{LN}_1(X^{(\ell-1)})
 \right)_{\mathrm{patch}}
 \in\mathbb{R}^{196\times768}.
-$$
+```
 
 This is the value-weighted, concatenated, output-projected attention result
 before residual addition. It is **not** the raw token-to-token attention matrix
@@ -214,22 +214,22 @@ Command-line name: `mlp-gelu`
 
 If the block MLP is
 
-$$
+```math
 \operatorname{MLP}(z)
 =
 W_2\,\operatorname{GELU}(W_1z+b_1)+b_2,
-$$
+```
 
 the selected representation is
 
-$$
+```math
 A_{\mathrm{MLP}}^{(\ell)}
 =
 \operatorname{GELU}\!\left(
   W_1\operatorname{LN}_2(U^{(\ell)})+b_1
 \right)_{\mathrm{patch}}
 \in\mathbb{R}^{196\times3072}.
-$$
+```
 
 This representation is arguably the closest ViT analogue of post-activation
 CNN feature channels: it is nonlinear, spatially indexed by patch tokens, and
@@ -246,41 +246,41 @@ attention representation for incidental reasons.
 
 Instead, compute and normalize the branches independently:
 
-$$
+```math
 \mathbf r_{\mathrm{attn}}
 =
 \left[
   \operatorname{RVC}^{\mathrm{attn}}_1,\ldots,
   \operatorname{RVC}^{\mathrm{attn}}_{12}
 \right],
-$$
+```
 
-$$
+```math
 \mathbf r_{\mathrm{MLP}}
 =
 \left[
   \operatorname{RVC}^{\mathrm{MLP}}_1,\ldots,
   \operatorname{RVC}^{\mathrm{MLP}}_{12}
 \right].
-$$
+```
 
 Two combinations were evaluated.
 
 ### Equal-weight layer profile
 
-$$
+```math
 \operatorname{RVC}^{\mathrm{avg}}_\ell
 =
 \frac{1}{2}\operatorname{RVC}^{\mathrm{attn}}_\ell
 +
 \frac{1}{2}\operatorname{RVC}^{\mathrm{MLP}}_\ell.
-$$
+```
 
 This preserves a single 12-block curve, but discards branch identity.
 
 ### Branch-aware joint profile
 
-$$
+```math
 \mathbf r_{\mathrm{dual}}
 =
 \left[
@@ -288,7 +288,7 @@ $$
   \mathbf r_{\mathrm{MLP}}
 \right]
 \in\mathbb{R}^{24}.
-$$
+```
 
 This retains the distinction between contextual token mixing and nonlinear
 feature transformation. It is the recommended representation when a downstream
@@ -300,41 +300,41 @@ The experiment also records:
 
 ### Late-block support
 
-$$
+```math
 R_{\mathrm{late}}
 =
 \sum_{\ell=9}^{12}\operatorname{RVC}_\ell.
-$$
+```
 
 ### RVC entropy
 
-$$
+```math
 H(\mathbf r)
 =
 -\sum_{\ell=1}^{12}
 \operatorname{RVC}_\ell\log\operatorname{RVC}_\ell.
-$$
+```
 
 Higher values indicate that variance is more evenly distributed across blocks.
 
 ### RVC centroid
 
-$$
+```math
 C(\mathbf r)
 =
 \sum_{\ell=1}^{12}
 \ell\,\operatorname{RVC}_\ell.
-$$
+```
 
 Larger values indicate a profile concentrated toward later blocks.
 
 ### Peak share
 
-$$
+```math
 M(\mathbf r)
 =
 \max_\ell\operatorname{RVC}_\ell.
-$$
+```
 
 ## Experiments completed
 
